@@ -16708,8 +16708,7 @@ exit 0
 #body.auth-page .brand{margin-bottom:26px}
 #body.auth-page .brand .name{font-size:clamp(36px,11vw,46px);font-weight:900;
 # letter-spacing:2px;text-shadow:0 0 24px color-mix(in srgb,var(--accent2) 28%,transparent)}
-#body.auth-page .brand .mr{-webkit-text-fill-color:var(--head);background:none}
-#body.auth-page .brand .ping{background:linear-gradient(100deg,var(--accent2),var(--accent));
+#body.auth-page .brand .name{background:linear-gradient(100deg,var(--head) 0%,var(--head) 38%,var(--accent2) 72%,var(--accent) 100%);
 # -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 #body.auth-page .brand .mark svg{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--accent2) 30%,transparent))}
 #body.auth-page .card{border-color:var(--line2);box-shadow:var(--pop),0 0 32px color-mix(in srgb,var(--accent2) 8%,transparent)}
@@ -16736,7 +16735,7 @@ exit 0
 #
 #def brand_html():
 #    return ("<div class='brand'><span class='mark'>" + LOGO_SVG + "</span>"
-#            "<span class='name'><span class='mr'>Mr</span> <span class='ping'>Ping</span></span></div>")
+#            "<span class='name'>Mr Ping</span></div>")
 #
 #
 #def footer_html():
