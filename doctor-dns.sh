@@ -16704,6 +16704,16 @@ exit 0
 #@media (prefers-reduced-motion:reduce){.ipwrap .k::before{animation:none}}
 #.ipwrap .big{margin:0;border:0;background:none;padding:6px 0 0;
 # font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#/* Premium, dark-only treatment for the signup and IP-registration steps. */
+#body.auth-page .brand{margin-bottom:26px}
+#body.auth-page .brand .name{font-size:clamp(36px,11vw,46px);font-weight:900;
+# letter-spacing:2px;text-shadow:0 0 24px color-mix(in srgb,var(--accent2) 28%,transparent)}
+#body.auth-page .brand .mr{-webkit-text-fill-color:var(--head);background:none}
+#body.auth-page .brand .ping{background:linear-gradient(100deg,var(--accent2),var(--accent));
+# -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#body.auth-page .brand .mark svg{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--accent2) 30%,transparent))}
+#body.auth-page .card{border-color:var(--line2);box-shadow:var(--pop),0 0 32px color-mix(in srgb,var(--accent2) 8%,transparent)}
+#body.auth-page footer{letter-spacing:.6px}
 #"""
 #
 ## Where the installer writes the version it installed. Read per page rather
@@ -16726,7 +16736,7 @@ exit 0
 #
 #def brand_html():
 #    return ("<div class='brand'><span class='mark'>" + LOGO_SVG + "</span>"
-#            "<span class='name'>Mr Ping</span></div>")
+#            "<span class='name'><span class='mr'>Mr</span> <span class='ping'>Ping</span></span></div>")
 #
 #
 #def footer_html():
@@ -16871,13 +16881,19 @@ exit 0
 #def user_page(inner):
 #    if is_single():
 #        inner = one_server_words(inner)
+#    # The signup and IP-registration steps deliberately stay dark, regardless
+#    # of the visitor's saved theme preference. Other pages keep their choice.
+#    auth_page = "class='auth-page-title'" in inner
+#    theme_head = THEME_HEAD + (
+#        "<script>document.documentElement.setAttribute('data-theme','dark')</script>"
+#        if auth_page else "")
+#    body_class = " class='auth-page'" if auth_page else ""
 #    return ("""<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 #<meta name="viewport" content="width=device-width,initial-scale=1">
-#<title>%s</title>%s<link rel="icon" href="%s"><style>%s</style></head><body>%s
+#<title>%s</title>%s<link rel="icon" href="%s"><style>%s</style></head><body%s>
 #<div class="shell">%s<div class="card">%s</div>%s</div></body></html>"""
-#            % (html.escape(brand()), THEME_HEAD, FAVICON, USER_CSS, THEME_BUTTON,
-#               brand_html(), inner, footer_html()))
-#
+#            % (html.escape(brand()), theme_head, FAVICON, USER_CSS, body_class,
+#               THEME_BUTTON, brand_html(), inner, footer_html()))
 #
 ## A Persian keyboard types these, and the address box should not care.
 #DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩٫", "01234567890123456789.")
@@ -16909,8 +16925,8 @@ exit 0
 #            "<p class='sub'>برای دیدن حساب و ثبت آی‌پی وارد شوید.</p>"
 #            "<a class='btn' href='/login'>ورود</a>"
 #            "<a class='btn ghost' href='/signup'>ثبت‌نام</a>"
-#            "<p class='note'>از همان اینترنتی وارد شوید که می‌خواهید سرویس "
-#            "روی آن کار کند — آی‌پی همان اتصال ثبت می‌شود.</p>"
+#            "<p class='note'>پس از ثبت نام آیپی خود را ثبت کنید. دقت کنید که با اینترنت "
+#            "اصلی که قرار است با آن وارد بازی ها بشوید، این صفحه را باز کنید</p>"
 #            % html.escape(brand()))
 #
 #
@@ -16924,7 +16940,7 @@ exit 0
 #    return (banner +
 #            ("<div class='msg good'>🎁 با لینک دعوت یکی از دوستانتان آمده‌اید.</div>"
 #             if ref else "") +
-#            "<h1>ثبت‌نام</h1><p class='sub'>%s</p>"
+#            "<h1 class='auth-page-title'>ثبت‌نام</h1><p class='sub'>%s</p>"
 #            "<form method='post' action='/signup'>%s"
 #            "<label>نام</label>"
 #            "<input name='name' maxlength='60' autocomplete='name'>"
@@ -17086,7 +17102,7 @@ exit 0
 #    return (banner +
 #            "<ol class='steps'><li class='done'>ساخت حساب</li>"
 #            "<li class='cur'>ثبت آی‌پی</li><li>اتصال</li></ol>"
-#            "<h1>ثبت آی‌پی</h1>"
+#            "<h1 class='auth-page-title'>ثبت آی‌پی</h1>"
 #            "<p class='sub'>سرویس روی همین آی‌پی باز می‌شود.</p>"
 #            "<div class='ipwrap'><div class='k'>آی‌پی اینترنت شما</div>"
 #            "<div class='big'>%s</div></div>"
@@ -19513,6 +19529,7 @@ exit 0
 #
 #if __name__ == "__main__":
 #    main()
+#
 #__END_SYNC__
 
 #__BEGIN_NODE_SERVICE__
